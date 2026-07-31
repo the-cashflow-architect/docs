@@ -1,0 +1,79 @@
+---
+title: "Settings & administration"
+description: "Models, users, audit, economics, and the admin surfaces."
+icon: "gear"
+---
+
+Administration lives under the **Admin** tab.
+
+## Model & settings
+
+The AI model backing every Build is configured here, along with notification and quiet-hours
+settings.
+
+<Note>
+  If model credentials are missing or invalid, the settings endpoint degrades gracefully — it
+  reports no active model and an actionable error rather than failing outright, so you can see
+  and fix the problem from inside the app.
+</Note>
+
+## Users & roles
+
+Sign-in is handled by a managed identity provider. Access to builder capabilities is governed
+by an allowlist, so signing in is not the same as being able to build.
+
+The Admin settings surface reports whether authentication is currently enabled, and if it is
+not, why — distinguishing "not configured" from "the auth library failed to load". Watch for
+this: it is the difference between a deliberately open deployment and an accidentally open one.
+
+## Audit log
+
+**Admin → Audit Log** records system activity. It also surfaces the most recent client-side
+error beacons — time, kind, message, and user agent — so breakage on a real device can be
+diagnosed from the app without having the device in hand.
+
+## Economics and AI usage
+
+<CardGroup cols={2}>
+  <Card title="Economics" icon="coins">
+    Metered spend, per Build and in aggregate, with stat tiles at the top.
+  </Card>
+  <Card title="Models & AI Usage" icon="microchip">
+    Token consumption by model.
+  </Card>
+</CardGroup>
+
+Usage is recorded per run as real token counts priced against the active model's rates, not
+estimated.
+
+## Usage limits
+
+Two layers:
+
+<ResponseField name="Per-Build token cap">
+  With graceful degradation — burn-rate checkpoints step blocking reviews down to Advisory,
+  then skip inter-agent review and rework, then stop the Build cleanly. Always surfaced to the
+  user.
+</ResponseField>
+
+<ResponseField name="Org-scoped monthly cap">
+  Pre-emptive, shown as percentage bars before you hit it.
+</ResponseField>
+
+Both have a hard/soft toggle.
+
+## Trash
+
+**Admin → Trash** holds soft-deleted deliverables and Knowledge Base entries. Restore them, or
+permanently delete with a type-to-confirm step. See [Deliverables](/concepts/deliverables).
+
+## Rate limiting
+
+The API is rate-limited per client IP, and Builds are capped daily. Client IP is derived from
+the hop the reverse proxy itself appends, so the limit cannot be bypassed by forging a
+forwarded-for header.
+
+<Note>
+  Rate limit counters are held in the application process. They reset on deploy and are not
+  currently shared across multiple replicas.
+</Note>

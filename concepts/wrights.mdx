@@ -1,0 +1,74 @@
+---
+title: "Wrights"
+description: "The AI business roles that own stages, produce deliverables, and review each other's work."
+icon: "users"
+---
+
+A **Wright** is a business role, not a generic assistant. Each one has a defined remit, a
+set of editable Skills, and a point of view it applies when reviewing someone else's work.
+
+## Delivery Wrights
+
+These own stages and produce deliverables.
+
+| Wright | Owns |
+| --- | --- |
+| **Business Analyst** | Requirements discovery, stakeholder analysis, acceptance criteria, process mapping |
+| **Solution Architect** | Technical design, security and access review, integration patterns, scalability and governor-limit analysis |
+| **Developer** | Build work and the notes that describe it |
+| **QA Engineer** | Test plans, test results, defect logs, UAT scripts, regression reporting |
+| **Project Manager** | Status, risk, and decision tracking across the pipeline |
+| **Executive Sponsor** | Business-value and priority framing |
+| **Data Architect** | Data model, migration, and data-quality concerns |
+| **Release Manager** | Release notes, deployment and rollback plans, readiness |
+| **Trainer** | Training materials, user guides, adoption planning |
+
+## Meta-Wrights
+
+These never own a stage. They observe, advise, and analyse.
+
+<AccordionGroup>
+  <Accordion title="Delivery Advisor" icon="lightbulb">
+    Watches the pipeline for structural problems — a stage with no meaningful review, a
+    workflow that skips a discipline it needs, repeated rework in the same place — and
+    recommends changes to how the work is set up.
+  </Accordion>
+  <Accordion title="FinOps Analyst" icon="coins">
+    Tracks token consumption and metered cost per Build, per workflow, and across the
+    portfolio. Surfaces the Economics and Models &amp; AI Usage views.
+  </Accordion>
+  <Accordion title="Knowledge Agent" icon="book">
+    Maintains the Knowledge Base — routing new knowledge to the right Wrights, flagging
+    conflicts, and keeping each Wright's Bench current.
+  </Accordion>
+  <Accordion title="Foreman" icon="helmet-safety">
+    Reports on the confidence and state of a Build in progress.
+  </Accordion>
+</AccordionGroup>
+
+## Skills
+
+Every Wright has a set of Skills — named capabilities, each with an editable prompt.
+Skills can be enabled, disabled, edited, duplicated, and reverted to their default. A
+Skill you have modified is visually flagged so you can always tell what has drifted from
+the shipped behaviour.
+
+This is the main lever for making a Wright match how *your* team works. If your Solution
+Architect always has to check a particular integration standard, put that in the Skill
+rather than repeating it in every request.
+
+<Note>
+  Skills are also the unit that context is scoped to. A Wright's Knowledge Base access is
+  mapped per Skill, so a Wright only sees the knowledge relevant to the capability it is
+  currently exercising.
+</Note>
+
+## The Bench
+
+Each Wright accumulates its own learned context over time — patterns it has seen, decisions
+that were made, corrections it received at review gates. This is **the Bench**: per-Wright
+institutional memory, distinct from the shared Knowledge Base.
+
+The Bench is injected just-in-time and deliberately capped, so a Wright gets the slice of
+its own memory that is relevant to the current category of work rather than everything it
+has ever learned. That cap is a defence against context rot, not a storage limit.

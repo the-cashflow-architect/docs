@@ -1,47 +1,75 @@
 ---
 title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+description: "Run your first Build and get a reviewed deliverable."
+icon: "rocket"
 ---
 
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
+This walks through a single Build from request to approved deliverable. It takes a few
+minutes and does not require any integration to be connected.
 
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
+## Before you start
 
-## Prerequisites
+You need an AssemblyWright account with access to the app. Sign in at
+[app.assemblywright.com](https://app.assemblywright.com).
 
-Before you begin, you must have:
+<Tip>
+  You do not need Salesforce, Dynamics, or HubSpot connected to run a Build. Connecting a
+  CRM grounds the Wrights in your real org schema, which makes deliverables markedly more
+  specific — but the pipeline runs fine without it.
+</Tip>
 
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
-
-## Get started
+## Run a Build
 
 <Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
-
-    ```bash
-    npm install your-package
-    ```
+  <Step title="Open Workspace → Builds">
+    **Workspace** is the container for everything you are working on — Builds,
+    deliverables, and history. **Builds** is the page where you start a new one.
   </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
+  <Step title="Choose a workflow">
+    Start with **Admin Request** or **Enhancement**. The page shows a preview of the
+    pipeline shape — the stages, their owners, and where reviews sit — before you launch.
 
-    ```bash
-    your-cli init
-    ```
+    See [Workflows](/concepts/workflows) for what each of the seven does.
   </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
+  <Step title="Describe the request">
+    Write it the way you would write it for a colleague. Specific beats short.
 
-    ```bash
-    your-cli start
-    ```
+    > Sales wants a "Renewal Risk" picklist on Opportunity with values Low / Medium / High,
+    > visible to the Sales and CS profiles, and included on the Pipeline Review report.
+
+    You can also click **Use an existing delivery card** to pre-fill the request from a card
+    already on your Delivery board. The Build links back to that card automatically.
+  </Step>
+  <Step title="Launch">
+    The Build starts and the cockpit takes over: a "where it stands" hero showing which
+    Wright is on which stage right now, stat tiles for stage progress, gates, and what needs
+    you, plus a deliverables gallery that fills in as stages complete.
+  </Step>
+  <Step title="Answer the human checkpoints">
+    Some stages pause for you. A **Review & Approve** checkpoint asks you to sign off before
+    the pipeline continues; an **Ask a Question** checkpoint puts a specific question in front
+    of you. A banner follows you across every page until an open checkpoint is resolved.
+  </Step>
+  <Step title="Read and export the deliverables">
+    Open any deliverable from the gallery. It renders as a formatted document, not raw
+    markdown. From the modal you can copy it, expand it, or export via the **Export** menu —
+    Markdown, Word, Google Docs, or push to a connected system.
   </Step>
 </Steps>
 
-<Tip>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
+## What to look at next
 
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
-</Tip>
+<CardGroup cols={2}>
+  <Card title="Review gates" icon="shield-check" href="/concepts/review-gates">
+    Tune how hard each reviewer pushes back before you scale this up.
+  </Card>
+  <Card title="Knowledge Base" icon="book" href="/concepts/knowledge">
+    Load your org's rules and conventions so deliverables match how you actually work.
+  </Card>
+  <Card title="Connect a CRM" icon="plug" href="/guides/integrations">
+    Ground the Wrights in your real org schema.
+  </Card>
+  <Card title="Delivery board" icon="table-columns" href="/guides/delivery">
+    Manage the work items that feed Builds.
+  </Card>
+</CardGroup>

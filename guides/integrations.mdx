@@ -1,0 +1,66 @@
+---
+title: "Integrations"
+description: "Connect your CRM and delivery tooling so Wrights work against real systems."
+icon: "plug"
+---
+
+Integrations do two things: they **ground** Wrights in your real systems, and they let
+Wrights **act** on those systems under approval.
+
+## Available connectors
+
+| Connector | Purpose |
+| --- | --- |
+| **Salesforce** | Org metadata, record operations, Apex test execution, metadata deploys |
+| **Salesforce DX MCP** | Salesforce DX tooling surfaced over MCP |
+| **Dynamics 365** | Dataverse entity and attribute schema, customization writes |
+| **HubSpot** | Portal properties, pipelines and stages, customization writes |
+| **Jira** | Push deliverables to issues |
+| **Confluence** | Push deliverables to pages |
+| **Google Docs** | Export deliverables as documents |
+| **GitHub** | Repository context |
+
+## The Integrations page
+
+Each connector's catalog card shows a compact summary of what it gives your Wrights — for
+example *"6 read · 3 write tools your Wrights can use"* — expandable to per-tool name badges.
+
+Write tools are visually distinct (amber, with a gated-note tooltip) because they run under
+approval rather than freely.
+
+## Connecting
+
+<Steps>
+  <Step title="Open Integrations">
+    Find the connector's catalog card and open the connect modal.
+  </Step>
+  <Step title="Supply credentials">
+    Each connector's modal includes its own setup instructions. Credentials are supplied by
+    you — nothing is shared between deployments.
+  </Step>
+  <Step title="Import org context">
+    Once connected, Salesforce, Dynamics, and HubSpot each expose an **Import org context**
+    action that pulls schema into the Knowledge Base as a managed group. The Knowledge Base is
+    snapshotted automatically first.
+  </Step>
+</Steps>
+
+<Warning>
+  Importing org context is admin-gated. Salesforce and Dynamics imports require builder
+  permissions; the HubSpot import requires the admin PIN.
+</Warning>
+
+## Reads versus writes
+
+<CardGroup cols={2}>
+  <Card title="Read tools" icon="eye">
+    Run freely as part of a Build. Schema lookups, record queries, describing an object.
+  </Card>
+  <Card title="Write tools" icon="triangle-exclamation">
+    Always gated. A pre-flight advisory describes the impact before you approve, and the call
+    is logged as an advisory event whether or not you approve it.
+  </Card>
+</CardGroup>
+
+See [Salesforce](/guides/salesforce) for the deployment and rollback specifics, which go
+further than the other connectors.

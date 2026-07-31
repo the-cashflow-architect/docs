@@ -1,0 +1,104 @@
+---
+title: "Workflows"
+description: "The prebuilt pipelines, their stages, and how to choose between them."
+icon: "diagram-project"
+---
+
+A **workflow** is a template: an ordered set of stages, each with one owner, one
+deliverable, and its own review gates. Running a workflow against a request is a **Build**.
+
+Seven workflows ship with AssemblyWright. All of them are editable, and you can add your
+own.
+
+## The seven
+
+<AccordionGroup>
+  <Accordion title="Enhancement" icon="wand-magic-sparkles">
+    Feature additions and configuration changes through discovery, design, build, test, and
+    release.
+
+    **Discover** (Business Analyst) → **Design** (Solution Architect) → **Build** (Developer)
+    → **Test** (QA Engineer) → **Release** (Release Manager)
+
+    Human approval is requested at Design and at Release.
+  </Accordion>
+
+  <Accordion title="Bug Remediation" icon="bug">
+    Structured triage, root cause analysis, fix, and regression testing for production
+    issues.
+
+    **Triage** (Business Analyst, focused on root cause and reproduction steps) → **Fix**
+    (Developer) → **Test** (QA Engineer, including regression coverage) → **Release**
+    (Release Manager)
+  </Accordion>
+
+  <Accordion title="Admin Request" icon="clipboard-check">
+    The standard path for routine admin work that still deserves a written record and a
+    review.
+  </Accordion>
+
+  <Accordion title="Admin Task" icon="bolt">
+    A deliberately low-ceremony sibling to Admin Request, for one-time data updates,
+    permission changes, and basic field, object, or UI tweaks.
+
+    **Confirm** → **Make the Change** → **Confirm &amp; Close**, with Advisory (non-blocking)
+    reviews throughout and no human gates.
+
+    Use this when the ceremony of a full workflow costs more than the change is worth.
+  </Accordion>
+
+  <Accordion title="Integration Build" icon="plug">
+    Integration work, where the Solution Architect's pattern and limits assessment carries
+    more weight than usual.
+  </Accordion>
+
+  <Accordion title="Reporting Request" icon="chart-line">
+    Reports and dashboards, from requirement through build and validation.
+  </Accordion>
+
+  <Accordion title="Data Migration" icon="database">
+    Data movement work, with the Data Architect involved in modelling and quality.
+  </Accordion>
+</AccordionGroup>
+
+## Anatomy of a stage
+
+Every stage has:
+
+<ResponseField name="Owner" type="one Wright" required>
+  The single Wright responsible for producing this stage's deliverable. Exactly one — never
+  a committee.
+</ResponseField>
+
+<ResponseField name="Deliverable" type="one document" required>
+  What this stage produces. Drawn from the deliverable catalog — see
+  [Deliverables](/concepts/deliverables).
+</ResponseField>
+
+<ResponseField name="Reviews" type="ordered list">
+  Which Wrights review this stage, in what order, and at what depth. See
+  [Review gates](/concepts/review-gates).
+</ResponseField>
+
+<ResponseField name="Instructions" type="text">
+  Optional per-stage guidance layered on top of the owner's Skills. Bug Remediation's Triage
+  stage uses this to insist on root cause and reproduction steps.
+</ResponseField>
+
+<ResponseField name="Owner skills" type="subset">
+  Optionally restrict which of the owner's Skills apply at this stage, so a Wright brings
+  only the relevant capability.
+</ResponseField>
+
+## Choosing a workflow
+
+<Tip>
+  Start heavier than you think you need, then relax it. It is much easier to notice that a
+  review gate never catches anything and remove it, than to notice the absence of a review
+  that would have caught something.
+</Tip>
+
+The natural progression is: run **Admin Task** for the high-volume, low-stakes changes where
+speed matters; run **Admin Request** or **Enhancement** where a written record and a design
+review matter; reserve the specialist workflows for the work that genuinely has integration,
+reporting, or data-migration risk.

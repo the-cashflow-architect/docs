@@ -1,0 +1,99 @@
+---
+title: "Glossary"
+description: "AssemblyWright's vocabulary, and the terms it deliberately avoids."
+icon: "book-open"
+---
+
+AssemblyWright uses precise terms consistently. Where a common alternative exists, it is
+listed so you know the two mean the same thing.
+
+## Core terms
+
+<ResponseField name="AssemblyWright">
+  The product. Previously called Orchestra — you may still see `orchestra` in infrastructure
+  and configuration identifiers, which are intentionally unchanged.
+</ResponseField>
+
+<ResponseField name="Wright">
+  An AI business role — Business Analyst, Solution Architect, Developer, and so on. Owns
+  stages and reviews others' work.
+</ResponseField>
+
+<ResponseField name="Build">
+  One run of a workflow against one request. Not "run" — that is the internal term.
+</ResponseField>
+
+<ResponseField name="Workflow">
+  A template: an ordered set of stages with preset owners, deliverables, and reviews.
+</ResponseField>
+
+<ResponseField name="Stage">
+  One step in a pipeline. Exactly one owner, exactly one deliverable.
+</ResponseField>
+
+<ResponseField name="Deliverable">
+  What a stage produces. Not "output".
+</ResponseField>
+
+<ResponseField name="Review gate">
+  A stage's review step. Not "checkpoint" — that word is reserved for human checkpoints.
+</ResponseField>
+
+<ResponseField name="Review depth">
+  How hard a reviewer pushes back: Advisory, Standard, or Rigorous. A property of the
+  stage–reviewer pair, not of the Wright.
+</ResponseField>
+
+<ResponseField name="Rework policy">
+  What happens when a reviewer requires upstream changes: approvals from that stage forward
+  are revoked and re-run.
+</ResponseField>
+
+<ResponseField name="Human checkpoint">
+  Where the pipeline stops and asks a person — Review &amp; Approve, or Ask a Question.
+</ResponseField>
+
+<ResponseField name="Owner">
+  The Wright or person responsible for a stage or card. Not "assignee".
+</ResponseField>
+
+<ResponseField name="Skill">
+  A named, editable capability belonging to a Wright.
+</ResponseField>
+
+<ResponseField name="Knowledge Base">
+  The org's shared source-of-truth document store.
+</ResponseField>
+
+<ResponseField name="the Bench">
+  A single Wright's own accumulated context — its institutional memory, distinct from the
+  shared Knowledge Base.
+</ResponseField>
+
+<ResponseField name="Lore">
+  The business and tribal-rule layer — org-specific knowledge that applies broadly.
+</ResponseField>
+
+<ResponseField name="Card">
+  A unit of delivery work on the Delivery board, which can be fed into a workflow.
+</ResponseField>
+
+## Review depths at a glance
+
+| Depth | Blocking | Revision cycles | Triggers rework |
+| --- | --- | --- | --- |
+| Advisory | No | — | Never |
+| Standard | Yes | Up to two | Yes |
+| Rigorous | Yes | Until approved | Yes |
+
+## Terms we do not use
+
+| We say | Not |
+| --- | --- |
+| review depth | light touch |
+| Advisory / Standard / Rigorous | until excellent, send-back |
+| deliverable | output |
+| review gate | checkpoint |
+| owner | assignee |
+| run a workflow, start a Build | execute, trigger |
+| Build, Builds | Run, Runs |

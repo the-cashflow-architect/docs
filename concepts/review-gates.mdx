@@ -1,0 +1,84 @@
+---
+title: "Review gates"
+description: "Advisory, Standard, and Rigorous review depth, the rework policy, and human checkpoints."
+icon: "shield-check"
+---
+
+Review is what makes a Build's output trustworthy. Every stage can be reviewed by one or
+more Wrights, in a defined order, at a defined depth.
+
+## Review depth
+
+Depth is a property of the **stage–reviewer pair**, not of the Wright. The same Solution
+Architect can be Advisory on one stage and Rigorous on another in the same workflow.
+
+<CardGroup cols={3}>
+  <Card title="Advisory" icon="comment">
+    Feedback is recorded but does not block. An Advisory reviewer **never** triggers rework.
+  </Card>
+  <Card title="Standard" icon="rotate">
+    Blocking, with up to two revision cycles. If it is still not right after two, the Build
+    moves on with the disagreement recorded.
+  </Card>
+  <Card title="Rigorous" icon="shield">
+    Blocking, and iterates until the reviewer formally approves. No cycle limit.
+  </Card>
+</CardGroup>
+
+<Warning>
+  Rigorous has no ceiling on revision cycles. Use it where correctness genuinely outranks
+  throughput — a security design, a data migration plan — and not as a default.
+</Warning>
+
+## Rework policy
+
+When a reviewer requires changes **upstream** of the stage being reviewed, AssemblyWright
+does not patch around it. All approvals from that stage forward are revoked, and those
+stages re-run against the corrected work.
+
+This is deliberate: an approval given against a requirement that later changed is not a
+real approval. Advisory reviewers never trigger this.
+
+<Note>
+  The Builds page shows the reviewer's actual excerpted reason for each rework, not just the
+  verdict — so you can see *why* the pipeline went backwards, not only that it did.
+</Note>
+
+## Human checkpoints
+
+A human checkpoint is where the pipeline stops and asks a person. There are two kinds:
+
+<ResponseField name="Review & Approve" type="always | on flag">
+  Pause and require sign-off. Configure it to fire on every run, or only when a stage raises
+  a flag.
+</ResponseField>
+
+<ResponseField name="Ask a Question">
+  Put a specific question in front of a person and wait for the answer before continuing.
+</ResponseField>
+
+The flags that can trigger an on-flag checkpoint are:
+
+- **Security concern**
+- **Major design decision**
+- **Data risk**
+- **Scope change**
+
+An open checkpoint shows a banner on every page in the app until it is resolved, and — if
+notifications are configured — sends an in-app and email alert. See
+[Notifications](/admin/notifications).
+
+<Tip>
+  Human checkpoints are the control you should tune most carefully. Too few and you are
+  rubber-stamping; too many and the pipeline is just a slower version of doing it yourself.
+  Set them where a wrong answer would be expensive to unwind.
+</Tip>
+
+## Gated tool approvals
+
+Reviews govern *documents*. Tools that write to a connected system are governed separately
+and always require explicit approval before executing.
+
+Before a risky write runs, AssemblyWright generates a plain-language **pre-flight advisory**
+describing what will change and what the risk is. Permission-set deploys and data restores
+escalate to a higher-severity tier. See [Salesforce](/guides/salesforce).

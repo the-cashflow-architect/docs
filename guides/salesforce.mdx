@@ -1,0 +1,95 @@
+---
+title: "Salesforce"
+description: "Org grounding, safe metadata deploys, Apex test execution, and one-click undo."
+icon: "cloud"
+---
+
+Salesforce is AssemblyWright's deepest integration. Beyond reading schema, it can generate
+and deploy declarative metadata, run Apex tests, and roll changes back.
+
+## Authentication
+
+Connect using an **External Client App** with an **Integration User**, per Salesforce's
+current guidance. The connect modal carries the setup instructions.
+
+<Note>
+  AssemblyWright talks to the Metadata API directly over HTTP. It does not require the `sf`
+  CLI or a scratch org to deploy declarative metadata.
+</Note>
+
+## Org grounding
+
+Rather than dumping your whole schema into every prompt, AssemblyWright builds a cached org
+graph and retrieves only the relevant subgraph at run time.
+
+Describe calls are cached with `If-Modified-Since`, and the connector self-throttles against
+the API limits Salesforce reports back, so grounding does not consume your org's request
+budget carelessly.
+
+Use **Import org context** on the Integrations page to write the object and field schema into
+the Knowledge Base as a managed group.
+
+## Declarative metadata generation
+
+A Wright emits a **structured intent** — what object, what field, what rule. Every byte of
+Metadata API XML is then generated from templates by a deterministic emitter. The model never
+hand-writes XML.
+
+Supported types:
+
+| Type | Notes |
+| --- | --- |
+| `CustomObject` | |
+| `CustomField` | API name and `__c` suffix validated |
+| `ValidationRule` | Formula and error message required |
+| `PermissionSet` | Escalates to the higher-risk advisory tier on deploy |
+
+<Warning>
+  Flow and declarative-automation XML generation is explicitly out of scope. AssemblyWright
+  will not generate Flows.
+</Warning>
+
+## The safe deploy spine
+
+Every metadata deploy runs the same sequence:
+
+<Steps>
+  <Step title="Pre-deploy retrieve">
+    Snapshot the org's current state for the components being changed.
+  </Step>
+  <Step title="Validate">
+    A `checkOnly` deploy with `RunLocalTests`. Nothing is written yet.
+  </Step>
+  <Step title="Quick deploy">
+    Only if validation passed.
+  </Step>
+  <Step title="Persist the rollback artifact">
+    The pre-deploy snapshot is persisted, not held in memory — it survives the run ending.
+  </Step>
+</Steps>
+
+## Apex tests
+
+Tests run asynchronously against the org, and the result is gated on two checks: **coverage of
+at least 75%**, and an **assertion-presence check** so that tests which execute code without
+asserting anything do not count as passing.
+
+## Undo org changes
+
+**Admin → Backup &amp; Restore** exposes a one-click **Undo org changes** action that replays a
+persisted rollback artifact. Before it runs you see a pre-flight advisory covering what will
+be re-deployed, that org tests will re-run, and that a pre-restore snapshot is saved first.
+
+## Data snapshots
+
+Separately from metadata, you can take targeted **data** snapshots via the Bulk API 2.0:
+choose an object, an optional `WHERE` filter, and a field list. The snapshot is stored as a
+point-in-time record set and can be restored by bulk-updating the records back to their
+captured values by Id.
+
+<Warning>
+  **Field updates restore cleanly. Rows deleted since the snapshot do not.** Salesforce cannot
+  re-insert a record with its original Id, so those failures are reported explicitly in the
+  restore result rather than swallowed. For a delete, the org's own Recycle Bin `undelete`
+  (15-day window) is the only clean undo.
+</Warning>

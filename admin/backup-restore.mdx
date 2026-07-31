@@ -1,0 +1,64 @@
+---
+title: "Backup & restore"
+description: "Knowledge Base snapshots, org rollback, and data snapshots."
+icon: "life-ring"
+---
+
+**Admin → Backup &amp; Restore** is the recovery surface. Three distinct things live here, and
+they cover different failure modes.
+
+## Knowledge Base snapshots
+
+A point-in-time copy of the Knowledge Base. Snapshots are taken automatically before any org
+context import, and can be taken manually at any time.
+
+Restoring one replaces the current Knowledge Base and is confirmed with a pre-flight advisory
+plus a type-to-confirm step.
+
+## Undo org changes
+
+Replays a persisted rollback artifact from a Salesforce metadata deploy, returning the org to
+its pre-deploy state. Before it runs you are shown:
+
+- what will be re-deployed
+- that org tests will re-run
+- that a pre-restore snapshot is saved automatically first
+
+See [Salesforce](/guides/salesforce) for how the artifact is captured.
+
+## Data snapshots
+
+Targeted record backups taken through the Bulk API. Choose an object, an optional filter, and
+the fields to capture; restore bulk-updates those records back to their captured values.
+
+<Warning>
+  Restore updates existing records. It cannot resurrect records deleted since the snapshot —
+  Salesforce will not accept an insert with the original Id. Those failures are reported in the
+  restore result. Use the org's Recycle Bin (15-day window) for deletes.
+</Warning>
+
+## Pre-flight advisories
+
+Every risky operation on this page runs behind the same confirmation component: a title, a set
+of tagged warnings describing impact and risk in plain language, and a type-to-confirm field.
+
+Permission-set deploys and data restores are tagged at the higher **danger** tier.
+
+<Note>
+  These advisories are not decorative. They are generated from the actual operation about to
+  run, including during a Build when a Wright reaches a gated tool call — not only when you
+  click a button by hand.
+</Note>
+
+## Recovery beyond the app
+
+Database backups and infrastructure-level recovery are operational concerns handled outside
+the application. If you run AssemblyWright yourself, rehearse your restore path rather than
+assuming it works — confirm a recent backup exists, restore it into a throwaway environment,
+and compare it against live.
+
+<Warning>
+  Whatever holds your deployment's environment configuration — model credentials, identity
+  provider keys, CRM secrets — is the single thing that makes a rebuilt environment
+  unrecoverable if it is not stored somewhere off-box. Vault it separately from the machine.
+</Warning>

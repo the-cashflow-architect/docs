@@ -1,0 +1,89 @@
+---
+title: "Delivery"
+description: "Board, Calendar, Timeline, Releases, and Portfolio — the native work surface."
+icon: "table-columns"
+---
+
+**Delivery** is AssemblyWright's own project-management surface. It exists so you do not need
+a separate tool to hold the work that feeds Builds — though you can still connect Jira if you
+have one.
+
+The unit of work is a **card**.
+
+## Board
+
+A Kanban board across five columns: **Backlog → Ready → In Progress → In Review → Done**.
+
+Cards carry an owner, a priority, a type, a due date, and a blocked flag. You can drag to
+reorder, and filter by search, type, priority, owner, blocked, or overdue. A summary strip
+sits above the board.
+
+Each card also shows its review verdict pills and clickable links to the deliverables the
+linked Build produced.
+
+## Card types
+
+<CardGroup cols={2}>
+  <Card title="Work Item / Task" icon="play">
+    Runnable. The card shows a **Run through AssemblyWright** box that launches a Build.
+  </Card>
+  <Card title="Training / Milestone" icon="hand">
+    Manual activities. The run box is hidden and a manual note is shown instead.
+  </Card>
+</CardGroup>
+
+Every card displays its session linkage explicitly: a run status pill if a Build is linked,
+**Not run** if it is runnable but has not been, or **Manual** for training and milestone
+cards.
+
+<Note>
+  Training and Milestone are soft-locked by type, not hard-locked. They are kept on the board
+  deliberately — they are real delivery work even though no Wright performs them.
+</Note>
+
+## The card ↔ Build loop
+
+This is the point of the module. Run a card's workflow from the card; the Build links back,
+and the card advances on its own:
+
+<Steps>
+  <Step title="In Progress">
+    Set when the Build starts.
+  </Step>
+  <Step title="In Review">
+    Set when the Build reaches a review gate.
+  </Step>
+  <Step title="Done">
+    Set when the Build completes.
+  </Step>
+</Steps>
+
+The card then shows the Build's activity timeline, its review verdicts, and its generated
+deliverables, with one-click re-run. Starting a Build from Workspace instead prompts you to
+link or create a card, with a suggested match.
+
+## Calendar and Timeline
+
+**Calendar** is a month view aggregating card due dates, releases, and scheduled events —
+training, milestones, review gates, and deadlines.
+
+**Timeline** is the Gantt view of the same work.
+
+## Releases
+
+A release carries a readiness checklist and advances through **Planned → Staged → Released**.
+
+Past go-live, releases have a structured post-release phase — training, hypercare open and
+close, knowledge transfer, and retrospective — which schedules itself onto the calendar
+relative to the go-live date.
+
+## Portfolio
+
+The cross-project rollup: progress, blocked and overdue counts, Builds linked, target
+countdown, and next release, across every project.
+
+<Tip>
+  Every entity in Delivery — card, release, event, project — is deletable with a
+  type-to-confirm step. A demo project is seeded on first boot and is safe to delete once you
+  have your own.
+</Tip>

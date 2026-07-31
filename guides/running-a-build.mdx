@@ -1,0 +1,96 @@
+---
+title: "Running a Build"
+description: "The Builds cockpit, what each control does, and how to steer a run in progress."
+icon: "play"
+---
+
+A **Build** is one run of a workflow against one request. This page covers what you see
+while it runs.
+
+## Starting one
+
+From **Workspace → Builds** you can:
+
+- write a request freehand and pick a workflow
+- click **Use an existing delivery card** to pre-fill from your Delivery board — the card's
+  title and description become the request, its workflow is pre-selected if set, and the
+  Build links back to the card
+- start from the card side instead, on the Delivery board
+
+Either way the two are linked, and the card advances automatically as the Build progresses.
+
+## The cockpit
+
+<AccordionGroup>
+  <Accordion title="Where it stands" icon="location-dot">
+    The hero. Shows the original request, a live now-row naming which Wright is on which
+    stage at this moment, and a callout for any blocking review.
+  </Accordion>
+  <Accordion title="Stat tiles" icon="chart-simple">
+    Four numbers: **Stage x/N**, **Gates y/z** (blocking review depths plus human
+    checkpoints), **Needs you**, and **Time saved** — an accumulating estimate that grows per
+    approved stage, with metered cost as its subtitle.
+  </Accordion>
+  <Accordion title="Pipeline strip" icon="diagram-project">
+    The workflow's stages in order, with current position.
+  </Accordion>
+  <Accordion title="Deliverables gallery" icon="images">
+    A card per deliverable as it is produced — version, owning Wright, and status (Approved,
+    Revising, Pending). Click through to the full document and its export actions.
+  </Accordion>
+  <Accordion title="Activity log" icon="list-timeline">
+    A condensed inline feed of what has happened, with an expand icon that opens the full
+    commit-style timeline as an overlay. Rework entries show the reviewer's actual excerpted
+    reason.
+  </Accordion>
+  <Accordion title="Run graph" icon="share-nodes">
+    A launcher card with a live state pill opens the run graph in a popup — the visual view
+    of stages, reviews, and rework loops.
+  </Accordion>
+</AccordionGroup>
+
+<Tip>
+  The graph will not yank your scroll position while a Build is running. You can leave it open
+  and keep reading.
+</Tip>
+
+## Steering a Build
+
+<ResponseField name="Answer a checkpoint">
+  Human checkpoints block the pipeline until resolved. A banner follows you across every page
+  while one is open.
+</ResponseField>
+
+<ResponseField name="Approve a gated tool call">
+  Any write to a connected system pauses for approval and shows a pre-flight advisory of what
+  will change.
+</ResponseField>
+
+<ResponseField name="Cancel">
+  Stops the Build. Cancelled Builds are distinguished by cause — cancelled by you, superseded
+  by a restart, or stopped by the system — and each fires a notification with the real reason.
+</ResponseField>
+
+<ResponseField name="Restart">
+  Starts a fresh Build of the same request. The original is marked superseded rather than
+  silently discarded.
+</ResponseField>
+
+<ResponseField name="Re-run from a card">
+  One-click re-run from the linked Delivery card.
+</ResponseField>
+
+## Cost and limits
+
+Every Build is metered. Token usage is recorded per run and surfaced as a real cost figure in
+the cockpit and in the FinOps views.
+
+Builds are also subject to a per-Build token cap with graceful degradation rather than a hard
+stop: as the cap approaches, blocking reviews step down to Advisory, then inter-agent review
+and rework are skipped, and finally the Build stops cleanly. Whatever level is in effect is
+always surfaced to you rather than applied silently.
+
+<Note>
+  There is a daily cap on Builds as well as a per-request API rate limit. If you hit one, the
+  app tells you and retries where it safely can — it does not silently drop the work.
+</Note>

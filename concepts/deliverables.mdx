@@ -1,0 +1,83 @@
+---
+title: "Deliverables"
+description: "What a Build produces, how versions work, and how to export."
+icon: "file-lines"
+---
+
+A **deliverable** is what a stage produces. One stage, one owner, one deliverable.
+
+## The catalog
+
+Deliverables are organised into seven fixed categories. Within each category, the specific
+document types are customizable — the categories are the stable part.
+
+<Tabs>
+  <Tab title="Requirements">
+    Requirements Document · User Stories · Acceptance Criteria · Process Map · Scope Statement
+  </Tab>
+  <Tab title="Design">
+    Technical Design Document · Data Model Diagram · Integration Design · Security Design ·
+    Architecture Decision Record
+  </Tab>
+  <Tab title="Development">
+    Build Notes · Code Review Notes · Developer Documentation · Configuration Specification
+  </Tab>
+  <Tab title="Quality">
+    Test Plan · Test Results · Defect Log · UAT Script · Regression Report
+  </Tab>
+  <Tab title="Release">
+    Release Notes · Deployment Plan · Rollback Plan · Release Readiness Report
+  </Tab>
+  <Tab title="Enablement">
+    Training Materials · User Guide · Adoption Plan
+  </Tab>
+  <Tab title="Management">
+    Status Report · Risk Register · Decision Log
+  </Tab>
+</Tabs>
+
+## Reading a deliverable
+
+Deliverables render as formatted documents — headings, tables, lists, links, quotes — not as
+raw markdown. You will find them in three places:
+
+- the **deliverables gallery** on the Builds cockpit, as the Build produces them
+- the **Documents** library, across all Builds
+- the **role libraries**, grouped by the Wright that produced them
+
+Each gallery card shows the deliverable's version, its owning Wright, and its status —
+Approved, Revising, or Pending.
+
+## Versions
+
+Deliverables are versioned, not overwritten. Every rework cycle appends a new version; the
+newest is the current one.
+
+Reverting to an earlier version **appends a copy of it** rather than deleting anything, so
+the full history of what a Build produced is always intact and auditable.
+
+## Trash and deletion
+
+Deleting a deliverable is a soft delete. It moves to **Admin → Trash**, where you can restore
+it or permanently delete it with a type-to-confirm step. Knowledge Base entries follow the
+same rule — a trashed entry is excluded from the KB tree and from both agent-context
+injection paths, so a deleted note stops influencing Builds immediately.
+
+<Warning>
+  Permanent deletion is not recoverable and requires typing `DELETE` to confirm. Soft-deleted
+  items are safe; permanently deleted ones are gone.
+</Warning>
+
+## Exporting
+
+From any deliverable, the **Export** menu offers:
+
+| Format | Notes |
+| --- | --- |
+| Copy | Plain text to clipboard |
+| Markdown (`.md`) | Source form |
+| Word (`.docx`) | For circulation and sign-off |
+| Google Docs | Requires the Google Docs integration |
+| Push to… | Send to a connected system such as Jira or Confluence |
+
+The same action set is available from the stage modal and the Workspace side panel.

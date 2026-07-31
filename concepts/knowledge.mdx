@@ -1,0 +1,97 @@
+---
+title: "Knowledge Base"
+description: "Your org's source of truth, and how it reaches the right Wright at the right moment."
+icon: "book"
+---
+
+The **Knowledge Base** is where your organisation's rules, conventions, standards, and
+context live. It is the difference between a deliverable that is generically correct and one
+that is correct *for you*.
+
+## What goes in it
+
+Anything a new team member would need to be told that they could not work out from the org
+itself:
+
+- naming conventions and design standards
+- integration patterns you have committed to
+- approval and change-control rules
+- known constraints — a legacy integration that must not be touched, a managed package's
+  limits
+- decisions already made, so they are not relitigated every Build
+
+Entries are organised in a tree, each with an **importance** level shown as a dot. Hovering
+the dot explains the level, and a legend above the search box lists all five.
+
+## Where knowledge comes from
+
+<CardGroup cols={2}>
+  <Card title="Written directly" icon="pen">
+    Create and edit entries in the app, with search, filtering, a detail drawer, and
+    drag-to-reorder.
+  </Card>
+  <Card title="Imported from your CRM" icon="cloud-arrow-down">
+    Pull real org schema in as managed entries — see below.
+  </Card>
+  <Card title="Captured at review gates" icon="comments">
+    Corrections a reviewer makes are captured into the relevant Wright's Bench.
+  </Card>
+  <Card title="Connected sources" icon="link">
+    Confluence, Jira, Google Docs, and GitHub can supply context.
+  </Card>
+</CardGroup>
+
+### Imported org context
+
+Each connected CRM can import its own schema into a managed group in the Knowledge Base:
+
+| Source | What it imports | Managed group |
+| --- | --- | --- |
+| Salesforce | Org objects and field schema | Salesforce Org |
+| Dynamics 365 | Dataverse entity list and per-entity attributes | Dynamics Org |
+| HubSpot | Custom properties for contacts, companies, deals, tickets, plus pipelines and stages | HubSpot Portal |
+
+Imports are idempotent — re-running one rebuilds that source's entries rather than
+duplicating them, and the Knowledge Base is snapshotted automatically before each import.
+
+<Note>
+  Managed groups are rebuilt from the source. Put your own commentary in your own entries, not
+  inside a managed group, or the next import will replace it.
+</Note>
+
+## How knowledge reaches a Wright
+
+AssemblyWright does not put the whole Knowledge Base into every prompt. Three mechanisms
+narrow it down:
+
+<Steps>
+  <Step title="Skill Mappings">
+    Knowledge is mapped to a Wright's individual Skills, so a Wright only sees what is
+    relevant to the capability it is exercising right now.
+  </Step>
+  <Step title="Propagation to the Bench">
+    A router decides which Knowledge Base changes belong on which Wright's Bench, and tracks
+    which Benches have gone stale as a result.
+  </Step>
+  <Step title="Just-in-time injection">
+    At run time, only the relevant category slice of a Wright's Bench is injected, capped so
+    that the prompt stays focused.
+  </Step>
+</Steps>
+
+## Seeing the wiring
+
+Three read-only views show you how context is actually flowing, rather than asking you to
+trust that it is:
+
+- **Context Map** — a graph of Knowledge Base → Wright → category edges, showing freshness
+  and dirty state, with a jump-to-reconcile action
+- **Agent Map** — the node graph of Wright ↔ knowledge relationships
+- **Context Sources** — a per-Wright lens map of where each Wright's context comes from
+
+## Lore
+
+**Lore** is the business and tribal-rule layer — the org-specific facts that are not schema
+and not process, but that everyone who has worked there for a year simply knows. Knowledge
+Base entries can be promoted into Lore so they apply more broadly than a single Skill
+mapping.

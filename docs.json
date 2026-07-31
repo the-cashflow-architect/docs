@@ -1,53 +1,72 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "Mintlify Starter Kit",
+  "name": "AssemblyWright",
+  "description": "AssemblyWright runs a governed multi-agent delivery pipeline for Salesforce and CRM teams — directed by practitioners, not developers.",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#856618",
+    "light": "#c8a84a",
+    "dark": "#856618"
   },
   "favicon": "/favicon.svg",
   "navigation": {
-    "pages": [
+    "tabs": [
       {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "index",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "concepts/wrights",
+              "concepts/workflows",
+              "concepts/review-gates",
+              "concepts/deliverables",
+              "concepts/knowledge"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/running-a-build",
+              "guides/delivery",
+              "guides/integrations",
+              "guides/salesforce"
+            ]
+          },
+          {
+            "group": "Administration",
+            "pages": [
+              "admin/settings",
+              "admin/notifications",
+              "admin/backup-restore"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "reference/glossary"
+            ]
+          }
         ]
       }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
+    ]
   },
   "logo": {
     "light": "/logo/light.svg",
     "dark": "/logo/dark.svg"
   },
   "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
     "primary": {
       "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
+      "label": "Open AssemblyWright",
+      "href": "https://app.assemblywright.com"
     }
   },
   "contextual": {
@@ -56,17 +75,24 @@
       "view",
       "chatgpt",
       "claude",
-      "perplexity",
-      "mcp",
-      "cursor",
-      "vscode"
+      "mcp"
     ]
   },
   "footer": {
-    "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
-    }
+    "links": [
+      {
+        "header": "Product",
+        "items": [
+          {
+            "label": "AssemblyWright",
+            "href": "https://assemblywright.com"
+          },
+          {
+            "label": "Open the app",
+            "href": "https://app.assemblywright.com"
+          }
+        ]
+      }
+    ]
   }
 }

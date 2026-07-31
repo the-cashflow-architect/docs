@@ -1,0 +1,56 @@
+---
+title: "Notifications"
+description: "In-app alerts and email for run events and human checkpoints."
+icon: "bell"
+---
+
+Notifications exist so that a Build waiting on you does not sit unnoticed.
+
+## In-app
+
+A bell in the app header carries an unread badge and pulses on new activity. Opening it
+reveals a drawer with mark-read and mark-all-read.
+
+Separately, any **open human checkpoint** shows a banner on every page in the app until it is
+resolved — this is deliberately harder to ignore than a bell.
+
+## Email
+
+Email delivery is best-effort and configured in **Admin → Model &amp; Settings**, along with
+quiet hours.
+
+## What triggers a notification
+
+| Event | |
+| --- | --- |
+| Review gate reached | A stage is waiting on review |
+| Mid-run flag raised | Security concern, major design decision, data risk, or scope change |
+| Knowledge Base conflict | New knowledge contradicts existing knowledge |
+| Tool gate | A write to a connected system needs approval |
+| Build completed | |
+| Build failed | |
+| Rework triggered | A reviewer sent work back upstream |
+| Build cancelled | With the actual cause — see below |
+
+## Cancellation causes
+
+A cancelled Build reports *why* it was cancelled rather than assuming a user did it:
+
+<CardGroup cols={3}>
+  <Card title="Cancelled" icon="hand">
+    You cancelled it.
+  </Card>
+  <Card title="Superseded" icon="rotate">
+    A restart replaced it.
+  </Card>
+  <Card title="Stopped" icon="robot">
+    The system stopped it.
+  </Card>
+</CardGroup>
+
+The timeline labels each accordingly.
+
+<Tip>
+  Set quiet hours before you turn email on. Review gates fire whenever a Build reaches them,
+  which for a long pipeline can be well outside working hours.
+</Tip>
